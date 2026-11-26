@@ -15,6 +15,11 @@ const Cartpage = () => {
 
     const handleClearCart=()=>dispatch(clearCart());
 
+    const handlePlaceOrder=()=>{
+        alert("Order Placed Successfully!");
+        dispatch(clearCart());
+    }
+
     const totalPrice=cartItems.reduce((total,item)=>total+item.card.info.price/100 * item.quantity , 0);
 
   return (
@@ -96,8 +101,8 @@ const Cartpage = () => {
                                 <span className="font-bold text-gray-900"> To Pay </span>
                                 <span className="font-bold text-xl text-gray-900"> ₹ {totalPrice + 40 + 29} </span>
                             </div>
-                            <button className="w-full mt-2 py-3 bg-orange-500 text-white font-bold rounded-xl
-                             hover:bg-orange-600 transition-colors cursor-pointer"  >Proceed to Checkout →</button>
+                            <button className="w-full mt-2 py-3 bg-orange-500 text-white font-bold rounded-xl hover:bg-orange-600 
+                                 transition-colors cursor-pointer" onClick={handlePlaceOrder}  >Place Order →</button>
                         </div>
                     </div>
                 </div>
