@@ -11,11 +11,6 @@ const cartSlice=createSlice({
     reducers:{
         addItem:(state,action)=>{
             const{ item, restaurantId } = action.payload;
-            // Prevent adding items from another restaurant
-            // if(state.restaurantId !== null && state.restaurantId !== restaurantId){
-            //     state.error="Your cart already contains items from another restaurant. Clear your cart to continue.";
-            //     return;
-            // }
             // Remember the restaurant for the first item    
             if(state.restaurantId===null ){
                 state.restaurantId=restaurantId;

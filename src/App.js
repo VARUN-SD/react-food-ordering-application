@@ -1,6 +1,7 @@
 import ReactDOM from "react-dom/client";
 import Header from "./components/Header";
 import Body from "./components/Body";
+import Footer from "./components/Footer";
 import { createBrowserRouter,Outlet,RouterProvider } from "react-router";
 import Error from "./components/Error";
 import RestaurantMenu from "./components/RestaurantMenu";
@@ -21,6 +22,7 @@ const AppLayout=()=>{
           <UserContext.Provider value={{loggedInUser : "Devi Varun"}}>
           <Header/>
           <Outlet/>
+          <Footer/>
           </UserContext.Provider>
         </Provider>
         </div>
